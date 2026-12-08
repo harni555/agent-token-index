@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T01:37:03.937717Z",
+  "generated_at": "2026-12-08T01:42:33.836832Z",
   "unit": "USD/GPU-hour",
   "methodology": "Observed provider rate cards, not a GPU price index. No cross-hardware composite, capacity inference, token-cost conversion, or reconstructed history.",
   "providers": [
@@ -9,9 +9,9 @@
       "name": "Lambda",
       "url": "https://lambda.ai/instances",
       "status": "current",
-      "observed_at": "2026-12-01T01:37:03.937717Z",
+      "observed_at": "2026-12-08T01:42:33.836832Z",
       "provider_updated_at": null,
-      "last_attempt_at": "2026-12-01T01:37:03.937717Z",
+      "last_attempt_at": "2026-12-08T01:42:33.836832Z",
       "error": null,
       "disclosures": [
         "Posted USD per-GPU-hour on-demand rates, not executed transaction prices or guaranteed capacity.",

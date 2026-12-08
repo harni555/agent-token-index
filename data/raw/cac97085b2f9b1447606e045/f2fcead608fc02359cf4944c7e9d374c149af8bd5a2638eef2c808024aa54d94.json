@@ -1,0 +1,1 @@
+{"endpoint": "datasets/rankings-daily", "fetchedAt": "2026-12-08T01:42:38.969500+00:00", "params": {"end_date": "2025-07-15", "start_date": "2025-07-15"}, "payload": {"data": [], "meta": {"as_of": "2026-12-08T01:42:38.948Z", "end_date": "2025-07-15", "start_date": "2025-07-15", "version": "v1"}}}
