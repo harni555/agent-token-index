@@ -163,3 +163,11 @@ configuration has historical rate cards before the weekly collector began.
 
 Use **All GPUs** to put the smallest tracked instances for every family on one
 USD/GPU-hour axis. **Show every configuration** adds the larger bundles.
+
+The rate table displays rolling MoM, QoQ and YoY changes versus 1, 3 and 12
+calendar months prior to the displayed capture, respectively. It compares
+the same on-demand configuration's USD/GPU-hour rate, using the last verified
+observation on or before each target date (up to 35 days older). Cells show the
+baseline observation date and link to the source; absent comparisons stay blank.
+Source-linked supplemental comparison observations (for example the December 6,
+2025 rate card) are preserved even if an additional capture exists that month.

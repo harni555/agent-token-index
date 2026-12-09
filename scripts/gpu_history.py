@@ -52,7 +52,7 @@ def build(root=ROOT):
     archive = json.loads((root / "data/gpu-history-seed.json").read_text())
     for p in sorted(archive, key=lambda p: p["date"]):
         if p["date"] < FIRST_OWN:
-            points[p["id"]][p["date"] if p.get("milestone") else p["date"][:7]] = {**p, "kind": "archived"}
+            points[p["id"]][p["date"] if p.get("milestone") or p.get("comparison") else p["date"][:7]] = {**p, "kind": "archived"}
     paths = sorted((root / "data/gpu-snapshots").glob("*.json"))
     paths += [root / "public/data/gpu-prices.json"]
     latest = {}
@@ -76,7 +76,7 @@ def build(root=ROOT):
                 points[key][day] = {"date": day, "price": price, "kind": "captured",
                                     "url": CAPTURES + path.relative_to(root).as_posix()}
     return {
-        "schema_version": 1, "provider": "Lambda",
+        "schema_version": 1, "provider": "Lambda", "aliases": ALIASES,
         "event": {"posted": FIRST_POSTED, "effective": EFFECTIVE, "url": NOTICE},
         "series": [{"id": key, "family": config[0], "label": config[1], "color": config[2],
                     "gpu_count": int(key.rsplit("-", 1)[1][:-1]),

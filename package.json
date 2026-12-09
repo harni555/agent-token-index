@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "python -m unittest discover -s tests -v && node --test tests/growth.test.js tests/gpu-history.test.js",
+    "test": "python -m unittest discover -s tests -v && node --test tests/growth.test.js tests/gpu-history.test.js tests/gpu-performance.test.js",
     "validate": "python scripts/pipeline.py validate",
     "prebuild": "python scripts/gpu_history.py",
     "predev": "python scripts/gpu_history.py"
