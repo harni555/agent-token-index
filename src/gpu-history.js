@@ -10,8 +10,13 @@ const marker = (p, x, y, color) => `<circle cx="${x}" cy="${y}" r="${p.kind==='a
 export function bindGpuHistory(data) {
  const root = document.querySelector('#gpu-history');
  if (!root || !data?.series?.length) return;
- const families = [...new Set(data.series.map(s=>s.family))];
- const visible = data.series.filter(s=>s.family===family && (bundle || !s.label.startsWith('8×')));
+ const families = [...new Set(data.series.filter(s=>s.points.length).map(s=>s.family))];
+ if (!families.length) return;
+ if (!families.includes(family)) family = families[0];
+ const available = data.series.filter(s=>s.family===family && s.points.length);
+ const minSize = Math.min(...available.map(s=>s.gpu_count));
+ const hasBundles = available.some(s=>s.gpu_count>minSize);
+ const visible = available.filter(s=>bundle || s.gpu_count===minSize);
  const end = Math.max(...visible.flatMap(s=>s.points.map(p=>Date.parse(p.date))));
  const cutoff = end - 365*day;
  const lines = visible.map(s=>({...s, points:s.points.filter(p=>range==='all'||Date.parse(p.date)>=cutoff)})).filter(s=>s.points.length);
@@ -38,15 +43,15 @@ export function bindGpuHistory(data) {
   ${lines.map(s=>s.points.map(p=>marker(p,x(p.date),y(p.price),s.color)).join('')).join('')}</svg>`;
  root.innerHTML = `<div class="gpu-history-head"><div><p class="eyebrow">LAMBDA · ON DEMAND</p><h3>Price history</h3></div><div class="gpu-history-controls">
  <label for="gpu-family">GPU <select id="gpu-family">${families.map(g=>`<option ${g===family?'selected':''}>${esc(g)}</option>`).join('')}</select></label>
- <label class="gpu-history-bundle"><input id="gpu-bundle" type="checkbox" ${bundle?'checked':''}/> Compare 8×</label>
+ ${hasBundles?`<label class="gpu-history-bundle"><input id="gpu-bundle" type="checkbox" ${bundle?'checked':''}/> Compare bundles</label>`:''}
  <div class="gpu-history-range" aria-label="Time range">${[['1y','1Y'],['all','All']].map(([v,t])=>`<button type="button" data-range="${v}" aria-pressed="${v===range}">${t}</button>`).join('')}</div></div></div>
  <div class="gpu-history-legend">${lines.map(s=>`<span><i style="--series:${s.color}"></i>${esc(s.label)} <strong>${money(s.points.at(-1).price)}</strong></span>`).join('')}</div>
  ${chart}
  <div class="gpu-history-foot"><span>○ Archived rate &nbsp; ● Our captures</span><a href="${source(data.event.url)}" target="_blank" rel="noreferrer">Nov. 2026: posted Nov. 9 · effective Nov. 16 UTC ↗</a></div>
- <details class="gpu-history-sources"><summary>Observations &amp; sources</summary><p>One archived observation per month where verified, plus launch markers, then weekly captures. Points are observations of posted prices, not booked rentals. Long gaps are left blank. The Nov. 9 capture was an advance notice and is not counted as an in-force price.</p><div class="gpu-table-wrap"><table class="gpu-table"><thead><tr><th>Date (UTC)</th><th>Configuration</th><th>USD / GPU-hour</th><th>Source</th></tr></thead><tbody>
+ <details class="gpu-history-sources"><summary>Observations &amp; sources</summary><p>Some models have a longer archive than others. Older points use dated Lambda rate cards and launch announcements; newer points come from the weekly capture. Points are observations of posted prices, not booked rentals. Long gaps are left blank. The Nov. 9 capture was an advance notice and is not counted as an in-force price.</p><div class="gpu-table-wrap"><table class="gpu-table"><thead><tr><th>Date (UTC)</th><th>Configuration</th><th>USD / GPU-hour</th><th>Source</th></tr></thead><tbody>
  ${lines.flatMap(s=>s.points.map(p=>({...p,label:s.label}))).sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<tr><td>${esc(dateLabel(p.date))}</td><td>${esc(p.label)}</td><td>${money(p.price)}</td><td><a href="${source(p.url)}" target="_blank" rel="noreferrer">${p.kind==='archived'?'Archive':'Our capture'} ↗</a></td></tr>`).join('')}</tbody></table></div></details>`;
  const redraw = id=>{bindGpuHistory(data);root.querySelector(id)?.focus();};
  root.querySelector('#gpu-family').onchange=e=>{family=e.target.value;redraw('#gpu-family');};
- root.querySelector('#gpu-bundle').onchange=e=>{bundle=e.target.checked;redraw('#gpu-bundle');};
+ root.querySelector('#gpu-bundle')?.addEventListener('change',e=>{bundle=e.target.checked;redraw('#gpu-bundle');});
  root.querySelectorAll('[data-range]').forEach(b=>{b.onclick=()=>{range=b.dataset.range;redraw(`[data-range="${range}"]`);};});
 }

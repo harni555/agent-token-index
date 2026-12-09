@@ -154,3 +154,9 @@ existing weekly collector and skips failed/stale fetches. It keeps the latest
 observation per UTC date and does not use advance notices as in-force rates.
 Lambda's November 2026 increase was first seen November 9 and effective
 November 16 at 00:00 UTC. No extra price requests or scheduling are required.
+
+The history covers all 22 configurations currently captured: H100, B200, A100,
+GH200, A10, A6000, Quadro RTX 6000 and V100. By default the chart shows the
+smallest captured instance size for the chosen family. Compare bundles to show
+the other sizes, always split by accelerator variant and memory. Not every
+configuration has historical rate cards before the weekly collector began.

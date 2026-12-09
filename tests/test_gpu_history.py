@@ -12,7 +12,8 @@ class GpuHistoryTest(unittest.TestCase):
         self.series = {s["id"]: s["points"] for s in self.data["series"]}
 
     def test_sources_and_order(self):
-        self.assertEqual(len(self.series), 5)
+        self.assertEqual(len(self.series), 22)
+        self.assertEqual(len({s["family"] for s in self.data["series"]}), 8)
         for points in self.series.values():
             self.assertEqual([p["date"] for p in points], sorted({p["date"] for p in points}))
             for point in points:
@@ -32,3 +33,12 @@ class GpuHistoryTest(unittest.TestCase):
         for points in self.series.values():
             self.assertNotIn("2026-11-09", [p["date"] for p in points])
             self.assertIn("2026-11-16", [p["date"] for p in points])
+
+    def test_a100_keeps_instance_size_and_memory_variants(self):
+        ids = {s["id"]: s for s in self.data["series"] if s["family"] == "A100"}
+        self.assertEqual(len(ids), 6)
+        for mem in (40, 80):
+            rows = ids[f"lambda-nvidia-hgx-a100-{mem}gb-8x"]
+            self.assertEqual(rows["gpu_count"], 8)
+            self.assertIn(f"{mem} GB", rows["label"])
+            self.assertTrue(any(p["date"] == "2026-10-28" for p in rows["points"]))
