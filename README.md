@@ -139,3 +139,18 @@ A separate 3M/6M/1Y/All window defaults to 6M to make recent changes legible. Pl
 The GPU panel is a separate, bounded supply-side observation, not an input to PATI/CATI/BAWI and not a synthetic rental-price index. `python scripts/gpu_prices.py` captures validated public Lambda on-demand rate cards and archives each collection in `data/gpu-snapshots`; current display is `public/data/gpu-prices.json`. USD/GPU-hour × GPUs/instance gives USD/instance-hour. Compare exact GPU memory, form factor and bundle size; rate cards do not establish capacity or realized prices. No retrospective price history is fabricated.
 
 The existing Monday 12:00 UTC workflow now runs this collector without any new API key. GPU source failure retains last-good offers and their original timestamps, explicitly marked stale. Provider-specific restrictions remain visible: Vast data licensing is required before bulk/index/derivative collection; Runpod is not automatically collected while a stable permitted public parser is unavailable. No provider authentication or new secret is provisioned. GPU failure does not block validated token publication, but an existing token validation failure still preserves the previous entire live site. Archived evidence is committed even on upstream failure; the workflow summary records GPU collection status. GPU source licensing is separate from OpenRouter CC BY 4.0 attribution.
+
+### GPU rate history
+
+The GPU panel charts Lambda on-demand configurations in USD per GPU-hour.
+The build uses selected, independently checked historical rate-card captures from
+the Internet Archive and Lambda's own launch posts (each price links to its
+original evidence). The archived seed contains observations, not an assumed
+price for every day. These are public posted prices, not receipts or capacity.
+It does not republish a third-party archive export.
+
+After October 28, 2026, the build reads archived and current snapshots from the
+existing weekly collector and skips failed/stale fetches. It keeps the latest
+observation per UTC date and does not use advance notices as in-force rates.
+Lambda's November 2026 increase was first seen November 9 and effective
+November 16 at 00:00 UTC. No extra price requests or scheduling are required.

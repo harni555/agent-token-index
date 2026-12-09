@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "python -m unittest discover -s tests -v && node --test tests/growth.test.js",
-    "validate": "python scripts/pipeline.py validate"
+    "validate": "python scripts/pipeline.py validate",
+    "prebuild": "python scripts/gpu_history.py",
+    "predev": "python scripts/gpu_history.py"
   },
   "devDependencies": {
     "vite": "^7.1.7"
