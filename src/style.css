@@ -1114,3 +1114,5 @@ footer a {
 .gpu-history-foot,.gpu-history-sources{font-size:.75rem;color:#a9bdce}.gpu-history-foot a,.gpu-history-sources a{color:#93bdff}
 .gpu-history-sources{margin-top:12px}.gpu-history-sources summary{cursor:pointer}
 @media(max-width:600px){#gpu-history:not(:empty){margin:12px 12px 16px;padding:14px}.gpu-history-head{align-items:flex-start;flex-direction:column}.gpu-history-controls,.gpu-history-foot{gap:8px}.gpu-history-chart text{font-size:19px}}
+
+.gpu-history-comparison{margin:12px 0 0;color:var(--muted);font-size:.75rem}

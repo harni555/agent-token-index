@@ -160,3 +160,6 @@ GH200, A10, A6000, Quadro RTX 6000 and V100. By default the chart shows the
 smallest captured instance size for the chosen family. Compare bundles to show
 the other sizes, always split by accelerator variant and memory. Not every
 configuration has historical rate cards before the weekly collector began.
+
+Use **All GPUs** to put the smallest tracked instances for every family on one
+USD/GPU-hour axis. **Show every configuration** adds the larger bundles.
